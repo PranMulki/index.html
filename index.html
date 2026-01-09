@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Bachelor Diet WebApp</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background: #f4f4f4; }
+        h1 { text-align: center; color: #333; }
+        .recipe-list { display: flex; flex-wrap: wrap; gap: 10px; }
+        .recipe-btn { background: #4CAF50; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; flex: 1 1 200px; }
+        .recipe-btn:hover { background: #45a049; }
+        #details { margin-top: 20px; padding: 20px; background: white; border-radius: 10px; display: none; }
+        #details.show { display: block; }
+        ul { list-style-type: disc; padding-left: 20px; }
+        @media (max-width: 600px) { .recipe-list { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <h1>Healthy Diet for Male Bachelors</h1>
+    <p>Select a recipe for full details. High-protein, easy, fitness-focused meals.</p>
+    <div class="recipe-list" id="recipeList"></div>
+    <div id="details">
+        <h2 id="recipeName"></h2>
+        <p><strong>Protein:</strong> <span id="protein"></span></p>
+        <h3>Key Ingredients:</h3>
+        <ul id="ingredients"></ul>
+        <h3>Steps:</h3>
+        <ol id="steps"></ol>
+        <button onclick="hideDetails()" style="background: #f44336; color: white; padding: 10px; border: none; border-radius: 5px;">Back to List</button>
+    </div>
+
+    <script>
+        const recipes = [{"name": "Tofu Bhurji with Multigrain Toast", "protein": "20g", "ingredients": ["200g tofu", "1 bell pepper", "1 onion", "Turmeric", "Multigrain bread"], "steps": ["Scramble tofu with veggies and spices.", "Serve on toast."]}, {"name": "Soya Chunk Pulao", "protein": "25g", "ingredients": ["100g soya chunks", "1 cup brown rice", "Mixed veggies", "Spices"], "steps": ["Cook soya and rice with veggies.", "Season well."]}, {"name": "Paneer Tikka Quinoa Bowl", "protein": "30g", "ingredients": ["200g paneer", "1 cup quinoa", "Spinach", "Yogurt dressing"], "steps": ["Grill paneer, mix with cooked quinoa and greens."]}, {"name": "Chickpea Spinach Curry with Millet Roti", "protein": "22g", "ingredients": ["1 cup chickpeas", "Spinach", "Tomato-onion gravy", "Millet flour for roti"], "steps": ["Cook curry, make rotis."]}, {"name": "Barley Ragi Pesarattu", "protein": "High protein", "ingredients": ["Whole moong dal", "Barley", "Ragi flour"], "steps": ["Blend batter, make crepes."]}, {"name": "Neer Dosa with Coconut Chutney", "protein": "Moderate", "ingredients": ["Rice batter", "Coconut", "Green chillies"], "steps": ["Ferment thin batter, make dosas, chutney."]}];
+        const list = document.getElementById('recipeList');
+        const details = document.getElementById('details');
+        recipes.forEach((recipe, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'recipe-btn';
+            btn.textContent = recipe.name + ' (' + recipe.protein + ')';
+            btn.onclick = () => showDetails(index);
+            list.appendChild(btn);
+        });
+
+        function showDetails(index) {
+            const recipe = recipes[index];
+            document.getElementById('recipeName').textContent = recipe.name;
+            document.getElementById('protein').textContent = recipe.protein;
+            const ingList = document.getElementById('ingredients');
+            ingList.innerHTML = recipe.ingredients.map(ing => `<li>${ing}</li>`).join('');
+            const stepList = document.getElementById('steps');
+            stepList.innerHTML = recipe.steps.map(step => `<li>${step}</li>`).join('');
+            details.classList.add('show');
+            details.scrollIntoView();
+        }
+
+        function hideDetails() {
+            details.classList.remove('show');
+        }
+    </script>
+</body>
+</html>
